@@ -1,9 +1,9 @@
 {
-  "name": "251903035-alierenuysal-sqlserverogrenmeplatformu",
+  "name": "tsql-akademi-sqlserver-ogrenme-platformu",
   "private": true,
   "version": "1.0.0",
-  "description": "SQL Server (T-SQL) Öğrenme Platformu Masaüstü Uygulaması",
-  "author": "Ali Eren Uysal (251903035)",
+  "description": "SQL Server (T-SQL) Öğrenme Platformu Masaüstü ve Mobil Uygulaması",
+  "author": "Ali Eren Uysal",
   "main": "electron/main.cjs",
   "type": "module",
   "scripts": {

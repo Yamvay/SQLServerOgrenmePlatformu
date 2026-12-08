@@ -1,6 +1,6 @@
 # T-SQL Akademi — SQL Server Öğrenme Platformu
 
-**Öğrenci:** `251903035` — **Ali Eren Uysal**  
+**Geliştirici:** **Ali Eren Uysal**  
 **Proje:** W3Schools mantığında çalışan, yapılandırılmış SQL Server (T-SQL) konu anlatımı, canlı tarayıcı içi SQL Playground ve dinamik sayısal/metinsel şema & veri üreteci barındıran etkileşimli öğrenme platformu.
 
 ---
@@ -67,7 +67,7 @@ Derlenmiş taşınabilir Windows masaüstü uygulamasını doğrudan çift tıkl
 
 ```bash
 # 1. Proje dizinine girin
-cd 251903035-AliErenUysal-SQLServerOgrenmePlatformu
+cd SQLServerOgrenmePlatformu
 
 # 2. Bağımlılıkları yükleyin
 npm install
