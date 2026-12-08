@@ -1,0 +1,65 @@
+{
+  "name": "251903035-alierenuysal-sqlserverogrenmeplatformu",
+  "private": true,
+  "version": "1.0.0",
+  "description": "SQL Server (T-SQL) Öğrenme Platformu Masaüstü Uygulaması",
+  "author": "Ali Eren Uysal (251903035)",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "electron:dev": "concurrently -k \"vite --port 5173\" \"wait-on http://localhost:5173 && electron . --dev\"",
+    "electron:start": "npm run build && electron .",
+    "electron:build": "npm run build && electron-builder --win portable",
+    "android:sync": "npm run build && npx cap sync android",
+    "android:open": "npx cap open android"
+  },
+  "build": {
+    "appId": "com.tsqlakademi.desktop",
+    "productName": "T-SQL Akademi",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ]
+    }
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "@codemirror/lang-sql": "^6.10.0",
+    "@lezer/highlight": "^1.2.5",
+    "@uiw/codemirror-themes": "^4.25.14",
+    "@uiw/react-codemirror": "^4.25.14",
+    "lucide-react": "^1.89.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sql.js": "^1.17.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/sql.js": "^1.16.1",
+    "@vitejs/plugin-react": "^6.3.0",
+    "concurrently": "^10.1.0",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "oxlint": "^1.94.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0",
+    "wait-on": "^9.5.1"
+  }
+}
