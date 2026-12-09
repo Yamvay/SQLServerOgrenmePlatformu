@@ -53,7 +53,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "${{ github.ref_name }}" T-SQL-Akademi-v1.0.0.apk \
-            --title "T-SQL Akademi ${{ github.ref_name }}" \
-            --notes "SQL Server (T-SQL) Öğrenme Platformu — Android APK kurulum dosyası." \
-            --clobber || gh release upload "${{ github.ref_name }}" T-SQL-Akademi-v1.0.0.apk --clobber
+          if gh release view "${{ github.ref_name }}" >/dev/null 2>&1; then
+            gh release upload "${{ github.ref_name }}" T-SQL-Akademi-v1.0.0.apk --clobber
+          else
+            gh release create "${{ github.ref_name }}" T-SQL-Akademi-v1.0.0.apk \
+              --title "T-SQL Akademi ${{ github.ref_name }}" \
+              --notes "SQL Server (T-SQL) Öğrenme Platformu — Android APK kurulum dosyası."
+          fi
