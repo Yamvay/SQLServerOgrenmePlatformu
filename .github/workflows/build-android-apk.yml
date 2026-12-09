@@ -3,11 +3,14 @@ name: Android APK Build (T-SQL Akademi)
 on:
   push:
     branches: [ main, master ]
+    tags: [ 'v*' ]
   workflow_dispatch:
 
 jobs:
   build-apk:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Depoyu indir
         uses: actions/checkout@v4
@@ -35,8 +38,22 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
+      - name: APK dosyasını adlandır
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk T-SQL-Akademi-v1.0.0.apk
+
       - name: APK dosyasını Artifact olarak yükle
         uses: actions/upload-artifact@v4
         with:
           name: T-SQL-Akademi-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: T-SQL-Akademi-v1.0.0.apk
+
+      - name: GitHub Release oluştur ve APK ekle
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${{ github.ref_name }}" T-SQL-Akademi-v1.0.0.apk \
+            --title "T-SQL Akademi ${{ github.ref_name }}" \
+            --notes "SQL Server (T-SQL) Öğrenme Platformu — Android APK kurulum dosyası." \
+            --clobber || gh release upload "${{ github.ref_name }}" T-SQL-Akademi-v1.0.0.apk --clobber
